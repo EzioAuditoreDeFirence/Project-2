@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="utility.css">
+  <title>Sign up — Melodex</title>
+  <link rel="icon" href="https://images.sftcdn.net/images/t_app-icon-s/p/4cae813b-d2f9-428f-9cfc-271a0ecc3541/4190905254/offline-music-player-mp3-player-logo">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="bg-black">
+  <div class="auth-page flex items-center justify-center">
+    <div class="auth-card">
+      <div class="auth-title">Sign up</div>
+      <form class="auth-form" action="#" method="post">
+        <input class="auth-input" type="text" name="name" placeholder="Full name" required>
+        <input class="auth-input" type="email" name="email" placeholder="Email" required>
+        <input class="auth-input" type="password" name="password" placeholder="Password" required>
+        <input class="auth-input" type="password" name="confirm_password" placeholder="Confirm password" required>
+        <button class="loginbtn auth-submit" type="submit">Create account</button>
+      </form>
+      <div class="auth-link">Already have an account? <a href="login.html">Log in</a></div>
+    </div>
+  </div>
+  <script>
+    function getUsers() { try { return JSON.parse(localStorage.getItem('melodex_users')||'[]'); } catch { return []; } }
+    function saveUsers(users) { localStorage.setItem('melodex_users', JSON.stringify(users)); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.querySelector('.auth-form');
+      const card = document.querySelector('.auth-card');
+      const msg = document.createElement('div');
+      msg.style.marginTop = '10px';
+      msg.style.fontSize = '14px';
+      msg.style.color = 'salmon';
+      card.appendChild(msg);
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = form.name.value.trim();
+        const email = form.email.value.trim().toLowerCase();
+        const password = form.password.value;
+        const confirm = form.confirm_password.value;
+        if (!name || !email || !password) { msg.textContent = 'Please fill all fields.'; return; }
+        if (password !== confirm) { msg.textContent = 'Passwords do not match.'; return; }
+        const users = getUsers();
+        if (users.find(u => u.email === email)) { msg.textContent = 'Email already registered. Log in instead.'; return; }
+        users.push({ name, email, password });
+        saveUsers(users);
+        window.location.href = 'login.html?signup=success';
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+.border{
+    border: 2px solid red;
+    margin: 3px;
+}
+.flex{
+    display: flex;
+}
+.justify-center{
+    justify-content: center;
+}
+.items-center{
+    align-items: center;
+}
+.bg-black{
+    background-color: black;
+    color: white;
+}
+
+.invert{
+    filter: invert(1);
+}
+
+.bg-grey{
+    background-color: #121212;
+}
+
+.rounded{
+    border-radius: 7px;
+}
+
+.m-1{
+    margin: 15px;
+}
+.p-1{
+    padding: 10px;
+}
+
+/* Standard modern CSS properties (Firefox, Chrome, Edge) */
+:root {
+  /* Define CSS variables for easy color management */
+  --scrollbar-thumb-color: #333;
+  --scrollbar-track-color: #222;
+}
+
+body {
+  /* Apply standard properties to the body or desired container */
+  scrollbar-width: thin; /* 'auto' or 'thin' */
+  scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
+}
+
+/* For Webkit browsers (Chrome, Safari, Opera, new Edge) */
+::-webkit-scrollbar {
+  width: 12px; /* Set the width of the entire scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track-color); /* Color of the track area */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb-color); /* Color of the draggable scrollbar */
+  border-radius: 6px;
+  border: 1px solid var(--scrollbar-track-color); /* Optional: add a border */
+}

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="utility.css">
+  <title>Log in — Melodex</title>
+  <link rel="icon" href="https://images.sftcdn.net/images/t_app-icon-s/p/4cae813b-d2f9-428f-9cfc-271a0ecc3541/4190905254/offline-music-player-mp3-player-logo">
+  <style>
+    .auth-page {
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="bg-black">
+  <div class="auth-page flex items-center justify-center">
+    <div class="auth-card">
+      <div class="auth-title">Log in</div>
+      <form class="auth-form" action="#" method="post">
+        <input class="auth-input" type="email" name="email" placeholder="Email" required>
+        <input class="auth-input" type="password" name="password" placeholder="Password" required>
+        <button class="loginbtn auth-submit" type="submit">Log in</button>
+      </form>
+      <div class="auth-link">Don't have an account? <a href="signup.html">Sign up</a></div>
+    </div>
+  </div>
+  <script>
+    function getUsers() { try { return JSON.parse(localStorage.getItem('melodex_users')||'[]'); } catch { return []; } }
+    function saveSession(s) { localStorage.setItem('melodex_session', JSON.stringify(s)); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const form = document.querySelector('.auth-form');
+      const card = document.querySelector('.auth-card');
+      const msg = document.createElement('div');
+      msg.style.marginTop = '10px';
+      msg.style.fontSize = '14px';
+      card.appendChild(msg);
+
+      const params = new URLSearchParams(location.search);
+      if (params.get('signup') === 'success') {
+        msg.style.color = '#1fdf64';
+        msg.textContent = 'Account created. Please log in.';
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = form.email.value.trim().toLowerCase();
+        const password = form.password.value;
+        const users = getUsers();
+        const user = users.find(u => u.email === email && u.password === password);
+        if (!user) {
+          msg.style.color = 'salmon';
+          msg.textContent = 'Invalid credentials. Sign up first if you do not have an account.';
+          return;
+        }
+        saveSession({ name: user.name, email: user.email });
+        window.location.href = 'index.html';
+      });
+    });
+  </script>
+</body>
+</html>
